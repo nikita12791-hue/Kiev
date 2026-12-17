@@ -238,14 +238,14 @@ export function buildKyivExtensions(
   // =========================================================================
   const zipCable = new THREE.Mesh(track(new THREE.CylinderGeometry(0.03, 0.03, 72.5, 6)), darkIronMat);
   zipCable.position.set(153, 3.55, 50.0);
-  zipCable.rotation.x = Math.PI * 0.5 + 0.082;
+  zipCable.rotation.x = Math.PI * 0.5 - 0.082;
   const zipTrolley = new THREE.Group();
   const trolleyCar = new THREE.Mesh(track(new THREE.BoxGeometry(0.45, 0.25, 0.6)), ornamentGoldMat);
   const zipHandle = new THREE.Mesh(track(new THREE.CylinderGeometry(0.03, 0.03, 0.9, 6)), darkIronMat);
   zipHandle.rotation.z = Math.PI * 0.5;
   zipHandle.position.set(0, -0.55, 0);
   zipTrolley.add(trolleyCar, zipHandle);
-  zipTrolley.position.set(153, 6.2, 86);
+  zipTrolley.position.set(153, 6.35, 86);
   const zipLandingDeck = new THREE.Mesh(track(new THREE.BoxGeometry(3.4, 0.14, 3.4)), woodFloorMat);
   zipLandingDeck.position.set(153, 0.07, 14);
   root.add(zipCable, zipTrolley, zipLandingDeck);
@@ -1085,10 +1085,10 @@ export function buildKyivExtensions(
     isNearZipline: (pos) => pos.y > 4.2 && Math.hypot(pos.x - 153, pos.z - 87) < 3.2,
     setZiplineProgress: (active, t) => {
       if (!active) {
-        zipTrolley.position.set(153, 6.2, 86);
+        zipTrolley.position.set(153, 6.35, 86);
         return;
       }
-      zipTrolley.position.set(153, THREE.MathUtils.lerp(6.2, 1.6, t), THREE.MathUtils.lerp(86, 14, t));
+      zipTrolley.position.set(153, THREE.MathUtils.lerp(6.35, 0.45, t), THREE.MathUtils.lerp(86, 14, t));
     },
     isNearSkiJump: (pos) => pos.y > 6.2 && Math.hypot(pos.x - 203.2, pos.z - 96.0) < 3.6,
     isNearHuskyPaddock: (pos) => pos.y < 2.0 && pos.x >= 166 && pos.x <= 186 && pos.z >= 25 && pos.z <= 43,
