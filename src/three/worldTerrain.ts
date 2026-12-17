@@ -103,7 +103,7 @@ export function groundHeightAt(x: number, z: number, currentY = 0): number {
   }
 
   // Globus Underground Mall ("ТЦ Глобус", dome #1 stairs at x: -25.4..-20.6, z: -183.5..-171.5 -> hall y = -5.8)
-  if (x >= -25.4 && x <= -20.6 && z >= -183.5 && z <= -171.5 && currentY > -5.5) {
+  if (x >= -25.4 && x <= -20.6 && z >= -183.5 && z <= -171.5 && currentY > -6.0) {
     if (z >= -172.5) return 0;
     if (z > -182.8) {
       return -((-172.5 - z) / 10.3) * 5.8;
@@ -129,7 +129,7 @@ export function groundHeightAt(x: number, z: number, currentY = 0): number {
   }
 
   // Maidan Nezalezhnosti Underground Metro Station #3 escalator & hall (y = -5.8)
-  if (x >= 3.5 && x <= 9.6 && z >= -169.5 && z <= -160.8 && currentY > -5.5) {
+  if (x >= 3.5 && x <= 9.6 && z >= -169.5 && z <= -160.8 && currentY > -6.0) {
     if (z <= -168.5) return 0;
     if (z < -161.1) {
       return -((z + 168.5) / 7.4) * 5.8;
@@ -144,7 +144,7 @@ export function groundHeightAt(x: number, z: number, currentY = 0): number {
   if (x >= -104 && x <= -44 && z >= -226 && z <= -204) {
     if (x >= -47) return 0;
     if (x <= -83 && (currentY >= 1.2 || (z >= -222 && z <= -208))) return 12.0;
-    if (z >= -222.5 && z <= -207.5 && (currentY >= 1.2 || x >= -54)) {
+    if (z >= -222.5 && z <= -207.5 && (currentY >= 0.8 || x >= -50)) {
       const tAlley = (-47 - x) / 36;
       return tAlley * tAlley * (3 - 2 * tAlley) * 12.0;
     }
@@ -199,7 +199,7 @@ export function groundHeightAt(x: number, z: number, currentY = 0): number {
   }
 
   // Poshtova Grand Underground Metro Station escalator & wide hall (y = -5.8)
-  if (x >= 3.5 && x <= 9.6 && z >= 15.2 && z <= 23.6 && currentY > -5.5) {
+  if (x >= 3.5 && x <= 9.6 && z >= 15.2 && z <= 23.6 && currentY > -6.0) {
     if (z <= 16.0) return 0;
     if (z < 23.4) {
       return -((z - 16.0) / 7.4) * 5.8;
@@ -211,7 +211,7 @@ export function groundHeightAt(x: number, z: number, currentY = 0): number {
   }
 
   // Kontraktova Grand Underground Metro Station escalator & wide hall (y = -5.8)
-  if (x >= 3.5 && x <= 9.6 && z >= 177.8 && z <= 187.0 && currentY > -5.5) {
+  if (x >= 3.5 && x <= 9.6 && z >= 177.8 && z <= 187.0 && currentY > -6.0) {
     if (z >= 185.8) return 0;
     if (z > 178.4) {
       return -((185.8 - z) / 7.4) * 5.8;
